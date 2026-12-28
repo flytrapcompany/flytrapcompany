@@ -65,10 +65,31 @@ function insect(size,i){return `<svg width="${size}" height="${size}" viewBox="-
   b.onclick=swat
  }
  const limit=10
- for(let i=0;i<limit;i++){
-  if(i<(innerWidth<650?3:5))spawn(i)
-  else setTimeout(()=>spawn(i,true),(i-2)*700)
+ const intro=root.classList.contains('intro')
+ const initial=innerWidth<650?3:intro?4:5
+ for(let i=0;i<initial;i++){
+  spawn(i)
+  if(intro){
+   const f=[...swarm][i]
+   f.b.inert=true
+   f.x=innerWidth*(i%2?.73:.27)
+   f.y=innerHeight*(i<2?.32:.68)
+  }
  }
+ function populate(){
+  for(let i=initial;i<limit;i++)setTimeout(()=>spawn(i,true),(i-initial+1)*700)
+ }
+ if(intro)addEventListener('flytrap-enter',()=>{
+  for(const f of swarm){
+   f.b.inert=false
+   f.angle=Math.atan2(f.y-innerHeight/2,f.x-innerWidth/2)
+   f.next=performance.now()+380
+   f.turn=0
+   f.speed=f.target=innerWidth<650?440:820
+  }
+  populate()
+ },{once:true})
+ else populate()
  let last=0
  function frame(t){
   const dt=Math.min(.04,(t-last)/1000)

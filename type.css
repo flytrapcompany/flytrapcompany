@@ -131,3 +131,22 @@ html:lang(ja) .info{word-break:normal;line-break:strict}
 .guide-copy{--product-width:calc(min(1080px,94vw) - 3px);margin-bottom:10px}
 .guide-copy h1{font-size:min(29px,calc((var(--product-width)*.45 - 64px)*.07))}
 @media(max-width:900px){.guide-copy h1{font-size:min(29px,calc((var(--product-width) - 40px)*.07))}}
+
+html.intro {overflow:hidden}
+.intro body > :is(header,.strip,.bar,main,footer) {visibility:hidden;opacity:0}
+.intro.reveal body > :is(header,.strip,.bar,main,footer) {visibility:visible;opacity:1;transition:opacity .55s ease}
+.intro .brand {z-index:900;touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:visible}
+.intro .housefly {pointer-events:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .intro:not(.entering) .brand:hover img {animation:twitch .42s ease-in-out infinite}
+}
+@keyframes twitch {25%{rotate:-.55deg}75%{rotate:.55deg}}
+.intro.entering .brand {transition:translate .74s cubic-bezier(.5,0,.16,1) .4s,scale .74s cubic-bezier(.5,0,.16,1) .4s}
+.intro.entering .brand img {animation:impact .46s ease-out}
+@keyframes impact {
+  10%{transform:translateX(-3%) rotate(-5deg) scale(.94)}
+  28%{transform:translateX(2%) rotate(4deg)}
+  46%{transform:translateX(-1.5%) rotate(-3deg)}
+  64%{transform:rotate(2deg)}
+  82%{transform:rotate(-1deg)}
+}
